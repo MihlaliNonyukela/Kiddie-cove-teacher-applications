@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797507712492,
+      "tag": "0000_tiny_texas_twister",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797513221659,
+      "tag": "0001_application_questions",
+      "breakpoints": true
+    }
+  ]
+}

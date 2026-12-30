@@ -1,0 +1,1 @@
+ALTER TABLE `applications` ADD `question_set` text DEFAULT 'intro' NOT NULL;

@@ -1,0 +1,29 @@
+.review {min-height:100vh;background:#fffbf2;padding-bottom:50px}
+.review h1 {font-size:clamp(2rem,4vw,2.8rem)}
+.inbox {margin:22px auto;width:min(1140px,90%)}
+.manage {display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.manage h1 {margin-right:auto}
+.manage .primary {gap:9px;min-height:44px;font-size:1rem}
+.copy-result {text-align:right;margin-bottom:12px;overflow-wrap:anywhere}
+.access {margin:42px auto;max-width:min(92%,510px);text-align:center;display:grid;justify-items:center;gap:20px}
+.review-grid {display:grid;grid-template-columns:32% 1fr;gap:24px}
+.review-grid aside {display:flex;flex-direction:column;gap:15px;min-width:0}
+.entry-list {display:grid;gap:10px;max-height:74vh;overflow-y:auto}
+.entry-list button {text-align:left;padding:16px;background:white;border:1px solid var(--line);border-radius:17px;display:grid;gap:3px;overflow-wrap:anywhere}
+.entry-list button[aria-pressed=true] {background:var(--mint);border-color:var(--teal)}
+.entry-list span,.entry-list small {color:var(--muted);font-weight:600;font-size:.9rem}
+.entry {overflow-wrap:anywhere}
+.entry h3 {margin:22px 0 8px}
+.entry p {white-space:pre-wrap}
+.contact {display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.delete,.download {margin-top:12px;display:inline-flex;min-height:44px;align-items:center;gap:8px}
+.delete {color:#98342f}
+.primary.danger {background:#a63831;box-shadow:none}
+@media(max-width:720px) {
+  .review-grid {grid-template-columns:1fr}
+  .entry-list {max-height:260px}
+  .manage h1 {flex-basis:100%}
+  .manage {gap:10px}
+  .manage button {padding-inline:10px;font-size:.875rem}
+  .review-grid .paper {padding:19px}
+}

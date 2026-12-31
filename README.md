@@ -2,6 +2,24 @@
 
 A website where teachers apply to work at Kiddie Cove Pre-school, with a password-protected page where the school reads and deletes applications.
 
+## Screenshots
+
+### 1. About you
+
+![Step 1 of the application form, asking for contact details](docs/screenshots/form-1-about-you.png)
+
+### 2. Teaching questions
+
+![Step 2 of the application form, with questions about working with children](docs/screenshots/form-2-teaching.png)
+
+### 3. Review and send
+
+![Step 3 of the application form, where applicants check and send their answers](docs/screenshots/form-3-review.png)
+
+### Reviewer page
+
+![Reviewer page showing a list of applications and one applicant's answers](docs/screenshots/reviewer.png)
+
 ## Features
 
 - Three-step application form that checks answers as you go
@@ -48,27 +66,13 @@ npm.cmd run dev -- --hostname 127.0.0.1
 - Application form: http://127.0.0.1:5173/
 - Reviewer page: http://127.0.0.1:5173/review (username `reviewer`, with the password you chose)
 
-The database is created when the first application is sent. Please use made-up details.
+The database is created when the backend starts. Please use made-up details.
 
 ## Project status
 
 Written applications work from start to finish on a local computer. Video uploads are not connected to the Python backend yet, and the project is not hosted online. Some code from the original Cloudflare version is still in the repository.
 
+- Password-protected reviewer page
+- One-click interview invitations that open a ready-written emai
 
-## Screenshots
 
-### 1. About you
-
-![Step 1 of the application form, asking for contact details](docs/screenshots/form-1-about-you.png)
-
-### 2. Teaching questions
-
-![Step 2 of the application form, with questions about working with children](docs/screenshots/form-2-teaching.png)
-
-### 3. Review and send
-
-![Step 3 of the application form, where applicants check and send their answers](docs/screenshots/form-3-review.png)
-
-### Reviewer page
-
-![Reviewer page showing a list of applications and one applicant's answers](docs/screenshots/reviewer.png)

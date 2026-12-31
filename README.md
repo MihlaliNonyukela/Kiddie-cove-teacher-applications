@@ -1,6 +1,6 @@
 # Kiddie Cove Teacher Applications
 
-A website where teachers apply to work at Kiddie Cove Pre-school, with a password-protected page where the school reads and deletes applications.
+A Portal where teachers apply to work at Kiddie Cove Pre-school, with a password-protected page where the school reads and deletes applications.
 
 ## Screenshots
 

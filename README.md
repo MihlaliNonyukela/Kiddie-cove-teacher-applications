@@ -22,8 +22,8 @@ You need Node.js 22.13 or newer, Python 3.14 and Git. These commands are for Win
 **1. Download the project**
 
 ```powershell
-git clone https://github.com/MihlaliNonyukela/Kiddie-cove-teacher-applications-.git
-cd Kiddie-cove-teacher-applications-
+git clone https://github.com/MihlaliNonyukela/kiddie-cove-teacher-applications.git
+cd kiddie-cove-teacher-applications
 ```
 
 **2. Start the backend**

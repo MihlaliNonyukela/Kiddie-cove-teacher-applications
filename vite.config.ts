@@ -45,6 +45,12 @@ export default defineConfig(async ({ command }) => {
 
   return {
     server: {
+            proxy: {
+        "/python": {
+          target: "http://127.0.0.1:8000",
+          rewrite: (path: string) => path.replace(/^\/python/, ""),
+        },
+         },
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }
         : {}),

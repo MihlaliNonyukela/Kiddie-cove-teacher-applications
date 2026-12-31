@@ -1,6 +1,6 @@
 import { type Answers, partSize, questionSet } from "./application";
 
-export type Upload = {file:File|null; token?:string; etags:string[]};
+export type Upload = {file:File|null; token?:string; etags:string[]; submissionId?:string};
 const path = "/api/apply";
 const headers = {"x-kiddie-cove":"apply"};
 const networkError = "The connection was interrupted. Your answers are still here. Please try sending again.";
@@ -44,7 +44,25 @@ function sendPart(upload:Upload, part:Blob, onProgress:(sent:number)=>void) {
   });
 }
 
+async function sendWritten(upload:Upload, answers:Answers) {
+  // Keep the same ID when someone retries, so Python saves only one copy.
+  upload.submissionId ??= crypto.randomUUID();
+  const response = await fetch("/python/applications",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({...answers,questionSet,consent:true,submissionId:upload.submissionId}),
+  });
+  if (response.status === 422) throw new SendError("Please check your details and answers before sending.");
+  if (!response.ok) throw new SendError(networkError);
+  const receipt = await response.json() as {id:string};
+  return receipt.id;
+}
+
+const videosReady = false; // Change this once Python can accept videos.
 export async function submit(upload:Upload, answers:Answers, progress:(percent:number)=>void) {
+    if (!upload.file) return sendWritten(upload,answers);
+  if (!videosReady) throw new SendError("Videos can’t be sent yet. Remove the video to send just your answers.");
+  
   if (!upload.token) {
     const start = await post(upload,{action:"start",bytes:upload.file?.size ?? 0});
     if (!start.token) throw new SendError(networkError);

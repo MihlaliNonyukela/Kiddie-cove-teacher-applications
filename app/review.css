@@ -18,6 +18,9 @@
 .contact {display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
 .delete,.download {margin-top:12px;display:inline-flex;min-height:44px;align-items:center;gap:8px}
 .delete {color:#98342f}
+.entry-actions {display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:24px}
+.entry-actions .primary {gap:9px;min-height:44px;font-size:1rem}
+.entry-actions .delete {margin-top:0}
 .primary.danger {background:#a63831;box-shadow:none}
 @media(max-width:720px) {
   .review-grid {grid-template-columns:1fr}

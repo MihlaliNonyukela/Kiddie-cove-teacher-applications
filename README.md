@@ -53,3 +53,22 @@ The database is created when the first application is sent. Please use made-up d
 ## Project status
 
 Written applications work from start to finish on a local computer. Video uploads are not connected to the Python backend yet, and the project is not hosted online. Some code from the original Cloudflare version is still in the repository.
+
+
+## Screenshots
+
+### 1. About you
+
+![Step 1 of the application form, asking for contact details](docs/screenshots/form-1-about-you.png)
+
+### 2. Teaching questions
+
+![Step 2 of the application form, with questions about working with children](docs/screenshots/form-2-teaching.png)
+
+### 3. Review and send
+
+![Step 3 of the application form, where applicants check and send their answers](docs/screenshots/form-3-review.png)
+
+### Reviewer page
+
+![Reviewer page showing a list of applications and one applicant's answers](docs/screenshots/reviewer.png)

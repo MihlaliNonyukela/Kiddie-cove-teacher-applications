@@ -1,7 +1,10 @@
 from fastapi import Depends, FastAPI, HTTPException
 
 from auth import require_reviewer
-from database import delete_application, list_applications, save_application
+from database import (
+    delete_application, invite_application, list_applications,
+    prepare_database, save_application,
+)
 
 from typing import Literal
 
@@ -14,6 +17,7 @@ from pydantic import (
 )
 
 app = FastAPI(title="Kiddie Cove Teacher Applications")
+prepare_database()
 
 
 class ApplicationInput(BaseModel):
@@ -98,4 +102,15 @@ def remove_application(
     username: str = Depends(require_reviewer),
 ):
     if not delete_application(str(application_id)):
+        raise HTTPException(status_code=404, detail="Application not found.")
+
+
+
+
+@app.put("/applications/{application_id}/invite", status_code=204)
+def invite_applicant(
+    application_id: UUID,
+    username: str = Depends(require_reviewer),
+):
+    if not invite_application(str(application_id)):
         raise HTTPException(status_code=404, detail="Application not found.")

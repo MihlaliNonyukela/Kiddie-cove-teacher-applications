@@ -43,3 +43,10 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local application data
+/backend/data/

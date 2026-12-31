@@ -7,6 +7,14 @@ import { lengthLabel, reviewQuestions, type Submission } from "@/lib/application
 const date = new Intl.DateTimeFormat("en-ZA",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Johannesburg"});
 const ref = (id:string) => "KC-"+id.slice(0,8).toUpperCase();
 
+
+// Python uses the database column names, so convert them to the names this page uses.
+type Saved = Pick<Submission,"id"|"name"|"phone"|"experience"|"play"|"support">
+  & {email:string|null; question_set:string; consent_at:string};
+function toSubmission({question_set,consent_at,email,...saved}:Saved):Submission {
+  return {...saved,email:email ?? "",questionSet:question_set,consentAt:Date.parse(consent_at),contentType:"",duration:0};
+}
+
 export default function Inbox() {
   const [entries,setEntries] = useState<Submission[]>([]);
   const [selected,setSelected] = useState("");
@@ -18,11 +26,12 @@ export default function Inbox() {
   const detail = useRef<HTMLElement>(null);
   const current = entries.find(item=>item.id===selected);
 
-  const load = useCallback(()=>fetch("/api/review",{cache:"no-store"}).then(async res=>{
+  const load = useCallback(()=>fetch("/python/applications",{cache:"no-store"}).then(async res=>{
     if (!res.ok) throw new Error();
-    const result = await res.json() as {entries:Submission[]};
-    setEntries(result.entries);
-    setSelected(id=>result.entries.some(item=>item.id===id)? id : result.entries[0]?.id ?? "");
+    const result = await res.json() as {applications:Saved[]};
+    const saved = result.applications.map(toSubmission);
+    setEntries(saved);
+    setSelected(id=>saved.some(item=>item.id===id)? id : saved[0]?.id ?? "");
   }).catch(()=>{
     setEntries([]);setError("We couldn’t load applications. Try refreshing or sign in again.");
   }).finally(()=>setLoading(false)),[]);
@@ -37,7 +46,7 @@ export default function Inbox() {
     if (!current || removing) return;
     setRemoving(true);
     try {
-      const res = await fetch("/api/review?id="+current.id,{method:"DELETE",headers:{"x-kiddie-cove":"apply"}});
+            const res = await fetch("/python/applications/"+current.id,{method:"DELETE"});
       if (!res.ok) throw new Error();
       confirm.current?.close();
       await reload();

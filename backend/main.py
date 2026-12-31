@@ -1,7 +1,7 @@
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 
 from auth import require_reviewer
-from database import list_applications, save_application
+from database import delete_application, list_applications, save_application
 
 from typing import Literal
 
@@ -89,3 +89,13 @@ def check_reviewer(username: str = Depends(require_reviewer)):
 @app.get("/applications")
 def get_applications(username: str = Depends(require_reviewer)):
     return {"applications": list_applications()}
+
+
+
+@app.delete("/applications/{application_id}", status_code=204)
+def remove_application(
+    application_id: UUID,
+    username: str = Depends(require_reviewer),
+):
+    if not delete_application(str(application_id)):
+        raise HTTPException(status_code=404, detail="Application not found.")

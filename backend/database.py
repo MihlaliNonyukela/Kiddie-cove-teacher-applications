@@ -66,3 +66,18 @@ def list_applications() -> list[dict]:
         """).fetchall()
 
     return [dict(row) for row in rows]
+
+
+
+def delete_application(application_id: str) -> bool:
+    if not DB_PATH.exists():
+        return False
+
+    with closing(sqlite3.connect(DB_PATH)) as connection:
+        with connection:
+            cursor = connection.execute(
+                "DELETE FROM applications WHERE id = ?",
+                (application_id,),
+            )
+
+    return cursor.rowcount == 1
